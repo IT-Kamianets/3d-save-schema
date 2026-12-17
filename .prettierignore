@@ -1,0 +1,5 @@
+# The schema and examples are the data contract: never reformatted, byte for byte as authored.
+save.schema.json
+examples/
+package-lock.json
+CHANGELOG.md

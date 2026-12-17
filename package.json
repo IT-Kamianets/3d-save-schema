@@ -1,0 +1,70 @@
+{
+	"name": "@wawjs/3d-save-schema",
+	"version": "1.0.0",
+	"description": "JSON Schema (2020-12) of the engine-independent game save envelope of the IT Kamianets 3D Engine.",
+	"keywords": [
+		"json-schema",
+		"save",
+		"savegame",
+		"unity",
+		"threejs",
+		"3d",
+		"3d-itkp",
+		"it-kamianets"
+	],
+	"homepage": "https://3d.itkamianets.com/schemas/save",
+	"bugs": {
+		"url": "https://github.com/IT-Kamianets/3d-save-schema/issues"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/IT-Kamianets/3d-save-schema.git"
+	},
+	"license": "MIT",
+	"author": "IT Kamianets",
+	"type": "module",
+	"sideEffects": false,
+	"exports": {
+		"./save.schema.json": "./save.schema.json",
+		"./examples/*.json": "./examples/*.json",
+		"./package.json": "./package.json"
+	},
+	"files": [
+		"save.schema.json",
+		"examples",
+		"README.md",
+		"AI.md",
+		"BREAKING.md",
+		"LICENSE"
+	],
+	"publishConfig": {
+		"access": "public"
+	},
+	"engines": {
+		"node": ">=24"
+	},
+	"scripts": {
+		"test": "node scripts/validate-examples.mjs",
+		"format": "prettier --write \"**/*.{mjs,json,yml}\"",
+		"format:check": "prettier --check \"**/*.{mjs,json,yml}\"",
+		"changeset": "changeset",
+		"changeset:version": "changeset version && npm install --package-lock-only",
+		"release": "node scripts/release.mjs",
+		"release:dry-run": "node scripts/release.mjs --dry-run",
+		"release:preview": "pkg-pr-new publish .",
+		"prepare": "husky"
+	},
+	"lint-staged": {
+		"**/*.{mjs,json,yml}": "prettier --write"
+	},
+	"devDependencies": {
+		"@changesets/changelog-github": "2.0.1",
+		"@changesets/cli": "3.2.0",
+		"ajv": "8.20.0",
+		"ajv-formats": "3.0.1",
+		"husky": "9.1.7",
+		"lint-staged": "17.7.0",
+		"pkg-pr-new": "0.0.95",
+		"prettier": "3.10.2"
+	}
+}
